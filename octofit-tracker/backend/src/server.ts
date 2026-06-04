@@ -1,6 +1,11 @@
 import { app } from './app';
-import { baseUrl, PORT } from './config';
+import { PORT } from './config';
 import { connectDatabase } from './config/database';
+
+const codespaceName = process.env.CODESPACE_NAME;
+const baseUrl = codespaceName
+  ? `https://${codespaceName}-8000.app.github.dev`
+  : 'http://localhost:8000';
 
 async function startServer(): Promise<void> {
   await connectDatabase();
