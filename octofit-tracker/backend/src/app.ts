@@ -1,7 +1,8 @@
 import express from 'express';
 import mongoose from 'mongoose';
 
-import { baseUrl, MONGO_URI, PORT } from './config';
+import { baseUrl, PORT } from './config';
+import { MONGO_DB_NAME, MONGO_URI } from './config/database';
 import './models/User';
 import './models/Team';
 import './models/Activity';
@@ -27,7 +28,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.get('/api/config', (_req, res) => {
-  res.json({ baseUrl, mongoUri: MONGO_URI, mongoDb: 'octofit_db' });
+  res.json({ baseUrl, mongoUri: MONGO_URI, mongoDb: MONGO_DB_NAME });
 });
 
 app.use('/api/users', usersRouter);

@@ -5,7 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importDefault(require("mongoose"));
 const app_1 = require("../app");
-const config_1 = require("../config");
+const database_1 = require("../config/database");
 const endpoints = [
     '/api/users/',
     '/api/teams/',
@@ -14,7 +14,7 @@ const endpoints = [
     '/api/workouts/',
 ];
 async function verifyData() {
-    await mongoose_1.default.connect(config_1.MONGO_URI, { dbName: 'octofit_db' });
+    await (0, database_1.connectDatabase)();
     const server = app_1.app.listen(0, '127.0.0.1');
     try {
         await new Promise((resolve) => {

@@ -1,10 +1,9 @@
-import mongoose from 'mongoose';
-
 import { app } from './app';
-import { baseUrl, MONGO_URI, PORT } from './config';
+import { baseUrl, PORT } from './config';
+import { connectDatabase } from './config/database';
 
 async function startServer(): Promise<void> {
-  await mongoose.connect(MONGO_URI, { dbName: 'octofit_db' });
+  await connectDatabase();
 
   app.listen(PORT, () => {
     console.log(`OctoFit backend listening on ${baseUrl}`);

@@ -1,13 +1,10 @@
 "use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-const mongoose_1 = __importDefault(require("mongoose"));
 const app_1 = require("./app");
 const config_1 = require("./config");
+const database_1 = require("./config/database");
 async function startServer() {
-    await mongoose_1.default.connect(config_1.MONGO_URI, { dbName: 'octofit_db' });
+    await (0, database_1.connectDatabase)();
     app_1.app.listen(config_1.PORT, () => {
         console.log(`OctoFit backend listening on ${config_1.baseUrl}`);
     });

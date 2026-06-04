@@ -4,15 +4,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importDefault(require("mongoose"));
+const database_1 = require("../config/database");
 const Activity_1 = require("../models/Activity");
 const LeaderboardEntry_1 = require("../models/LeaderboardEntry");
 const Team_1 = require("../models/Team");
 const User_1 = require("../models/User");
 const Workout_1 = require("../models/Workout");
-const MONGO_URI = 'mongodb://127.0.0.1:27017/octofit_db';
 async function seedDatabase() {
     console.log('Seed the octofit_db database with test data');
-    await mongoose_1.default.connect(MONGO_URI, { dbName: 'octofit_db' });
+    await (0, database_1.connectDatabase)();
     await Promise.all([
         Activity_1.Activity.deleteMany({}),
         LeaderboardEntry_1.LeaderboardEntry.deleteMany({}),

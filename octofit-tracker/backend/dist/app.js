@@ -7,6 +7,7 @@ exports.app = void 0;
 const express_1 = __importDefault(require("express"));
 const mongoose_1 = __importDefault(require("mongoose"));
 const config_1 = require("./config");
+const database_1 = require("./config/database");
 require("./models/User");
 require("./models/Team");
 require("./models/Activity");
@@ -28,7 +29,7 @@ exports.app.get('/api/health', (_req, res) => {
     });
 });
 exports.app.get('/api/config', (_req, res) => {
-    res.json({ baseUrl: config_1.baseUrl, mongoUri: config_1.MONGO_URI, mongoDb: 'octofit_db' });
+    res.json({ baseUrl: config_1.baseUrl, mongoUri: database_1.MONGO_URI, mongoDb: database_1.MONGO_DB_NAME });
 });
 exports.app.use('/api/users', users_1.usersRouter);
 exports.app.use('/api/teams', teams_1.teamsRouter);

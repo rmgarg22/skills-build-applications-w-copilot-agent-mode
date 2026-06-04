@@ -3,7 +3,7 @@ import { AddressInfo } from 'net';
 import mongoose from 'mongoose';
 
 import { app } from '../app';
-import { MONGO_URI } from '../config';
+import { connectDatabase } from '../config/database';
 
 const endpoints = [
   '/api/users/',
@@ -14,7 +14,7 @@ const endpoints = [
 ];
 
 async function verifyData(): Promise<void> {
-  await mongoose.connect(MONGO_URI, { dbName: 'octofit_db' });
+  await connectDatabase();
 
   const server = app.listen(0, '127.0.0.1');
 
