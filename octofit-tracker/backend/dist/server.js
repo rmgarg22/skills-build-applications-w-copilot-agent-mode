@@ -3,50 +3,13 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-const express_1 = __importDefault(require("express"));
 const mongoose_1 = __importDefault(require("mongoose"));
-require("./models/User");
-require("./models/Team");
-require("./models/Activity");
-require("./models/LeaderboardEntry");
-require("./models/Workout");
-const activities_1 = require("./routes/activities");
-const leaderboard_1 = require("./routes/leaderboard");
-const teams_1 = require("./routes/teams");
-const users_1 = require("./routes/users");
-const workouts_1 = require("./routes/workouts");
-const app = (0, express_1.default)();
-const PORT = Number(process.env.PORT) || 8000;
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/octofit_db';
-const codespaceName = process.env.CODESPACE_NAME;
-const baseUrl = codespaceName
-    ? `https://${codespaceName}-8000.app.github.dev`
-    : 'http://localhost:8000';
-app.use(express_1.default.json());
-app.get('/api/health', (_req, res) => {
-    res.json({
-        ok: true,
-        service: 'octofit-tracker-backend',
-        port: PORT,
-        mongo: mongoose_1.default.connection.readyState,
-    });
-});
-app.get('/api/config', (_req, res) => {
-    res.json({ baseUrl, mongoUri: MONGO_URI, mongoDb: 'octofit_db' });
-});
-app.use('/api/users', users_1.usersRouter);
-app.use('/api/teams', teams_1.teamsRouter);
-app.use('/api/activities', activities_1.activitiesRouter);
-app.use('/api/leaderboard', leaderboard_1.leaderboardRouter);
-app.use('/api/workouts', workouts_1.workoutsRouter);
-app.use((error, _req, res, _next) => {
-    console.error(error);
-    res.status(500).json({ message: 'Internal server error' });
-});
+const app_1 = require("./app");
+const config_1 = require("./config");
 async function startServer() {
-    await mongoose_1.default.connect(MONGO_URI, { dbName: 'octofit_db' });
-    app.listen(PORT, () => {
-        console.log(`OctoFit backend listening on ${baseUrl}`);
+    await mongoose_1.default.connect(config_1.MONGO_URI, { dbName: 'octofit_db' });
+    app_1.app.listen(config_1.PORT, () => {
+        console.log(`OctoFit backend listening on ${config_1.baseUrl}`);
     });
 }
 startServer().catch((error) => {
