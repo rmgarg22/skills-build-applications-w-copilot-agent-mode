@@ -11,6 +11,7 @@ export default function Leaderboard() {
     <ResourcePage
       title="Leaderboard"
       resourceName="leaderboard"
+      endpointPattern="-8000.app.github.dev/api/leaderboard"
       columns={columns}
       emptyMessage="The leaderboard is waiting for competitors."
     />

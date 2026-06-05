@@ -11,6 +11,7 @@ export default function Users() {
     <ResourcePage
       title="Users"
       resourceName="users"
+      endpointPattern="-8000.app.github.dev/api/users"
       columns={columns}
       emptyMessage="No user profiles are available."
     />

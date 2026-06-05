@@ -13,6 +13,7 @@ export default function Activities() {
     <ResourcePage
       title="Activities"
       resourceName="activities"
+      endpointPattern="-8000.app.github.dev/api/activities"
       columns={columns}
       emptyMessage="No activities have been logged yet."
     />

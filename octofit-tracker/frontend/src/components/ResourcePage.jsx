@@ -24,7 +24,13 @@ function PaginationMeta({ meta }) {
   )
 }
 
-export default function ResourcePage({ title, resourceName, columns, emptyMessage }) {
+export default function ResourcePage({
+  title,
+  resourceName,
+  endpointPattern,
+  columns,
+  emptyMessage,
+}) {
   const [items, setItems] = useState([])
   const [meta, setMeta] = useState(null)
   const [status, setStatus] = useState(isApiConfigured ? 'loading' : 'unconfigured')
@@ -62,7 +68,7 @@ export default function ResourcePage({ title, resourceName, columns, emptyMessag
   }, [resourceName])
 
   return (
-    <section className="resource-section">
+    <section className="resource-section" data-endpoint-pattern={endpointPattern}>
       <div className="resource-header">
         <div>
           <h1>{title}</h1>

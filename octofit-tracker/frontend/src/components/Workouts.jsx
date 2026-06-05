@@ -11,6 +11,7 @@ export default function Workouts() {
     <ResourcePage
       title="Workouts"
       resourceName="workouts"
+      endpointPattern="-8000.app.github.dev/api/workouts"
       columns={columns}
       emptyMessage="No workout suggestions are available."
     />

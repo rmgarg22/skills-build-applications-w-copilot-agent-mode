@@ -11,6 +11,7 @@ export default function Teams() {
     <ResourcePage
       title="Teams"
       resourceName="teams"
+      endpointPattern="-8000.app.github.dev/api/teams"
       columns={columns}
       emptyMessage="No teams have been created yet."
     />
